@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import DynamicIsland from '../components/DynamicIsland.astro';
+
+const {
+  title = 'Smart Energy Campus',
+  description = 'Plataforma abierta para diagnosticar, registrar, localizar y priorizar eventos eléctricos en entornos universitarios.',
+  showIsland = true
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = (path) => `${base}${path.replace(/^\//, '')}`.replace(/\/{2,}/g, '/');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#061017" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="site-shell">
+      <header class="topbar" aria-label="Navegación principal">
+        <nav class="nav">
+          <a class="brand" href={withBase("/")} aria-label="Smart Energy Campus, inicio">
+            <span class="brand-mark" aria-hidden="true">⚡</span>
+            <span>Smart Energy Campus<small>diagnóstico eléctrico institucional</small></span>
+          </a>
+          <div class="nav-links" aria-label="Secciones">
+            <a href={withBase("/#solucion")}>Solución</a>
+            <a href={withBase("/#arquitectura")}>Arquitectura</a>
+            <a href={withBase("/docs/")}>Documentación</a>
+            <a class="nav-cta" href={withBase("/contact/")}>Contacto y código</a>
+          </div>
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div>
+            <strong>Smart Energy Campus</strong><br />
+            Plataforma de diagnóstico, trazabilidad y priorización. No actuación eléctrica.
+          </div>
+          <div>
+            <a href={withBase("/docs/")}>Documentación</a> · <a href={withBase("/contact/")}>Contacto</a>
+          </div>
+        </div>
+      </footer>
+      {showIsland && <DynamicIsland />}
+    </div>
+  </body>
+</html>

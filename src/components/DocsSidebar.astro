@@ -1,0 +1,20 @@
+---
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = (path) => `${base}${path.replace(/^\//, '')}`.replace(/\/{2,}/g, '/');
+const docs = [
+  ['Visión general', '/docs/'],
+  ['Problema y solución', '/docs/problem-solution/'],
+  ['Arquitectura del sistema', '/docs/architecture/'],
+  ['Contratos de datos', '/docs/data-contracts/'],
+  ['Despliegue físico estándar', '/docs/physical-deployment/'],
+  ['Stack de software', '/docs/software-stack/'],
+  ['Gemelo de entradas sintéticas', '/docs/synthetic-input-twin/'],
+  ['Bancada fake-input', '/docs/hardware-fake-input-bench/'],
+  ['Operación y cumplimiento', '/docs/operations-compliance/'],
+  ['Preguntas frecuentes', '/docs/faq/']
+];
+---
+<strong>Documentación</strong>
+<nav aria-label="Documentos técnicos">
+  {docs.map(([label, href]) => <a href={withBase(href)}>{label}</a>)}
+</nav>

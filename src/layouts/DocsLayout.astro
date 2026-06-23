@@ -1,0 +1,17 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DocsSidebar from '../components/DocsSidebar.astro';
+const { title = 'Documentación', description = 'Documentación técnica de Smart Energy Campus.' } = Astro.props.frontmatter ?? Astro.props;
+---
+<BaseLayout title={`${title} · Smart Energy Campus`} description={description}>
+  <section class="section-tight">
+    <div class="container docs-layout">
+      <aside class="panel docs-sidebar" aria-label="Índice de documentación">
+        <DocsSidebar />
+      </aside>
+      <article class="panel docs-content prose">
+        <slot />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

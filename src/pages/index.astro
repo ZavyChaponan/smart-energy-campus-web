@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL ?? '/';
+const withBase = (path) => `${base}${path.replace(/^\//, '')}`.replace(/\/{2,}/g, '/');
+---
+<BaseLayout title="Smart Energy Campus · Diagnóstico eléctrico institucional" description="Propuesta web de Smart Energy Campus: plataforma abierta para detectar, registrar, localizar probablemente y priorizar eventos eléctricos en instalaciones universitarias.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Propuesta FOSS para campus universitarios</span>
+        <h1>Diagnóstico eléctrico sin actuación física.</h1>
+        <p class="lead">Smart Energy Campus detecta, registra, localiza probablemente y prioriza eventos eléctricos para reducir tiempos de diagnóstico operativo. La plataforma entrega evidencia, métricas y reportes útiles para técnicos e ingenieros, sin controlar cargas ni declarar causa raíz automática.</p>
+        <div class="actions">
+          <a class="button button-primary" href={withBase("/docs/")}>Explorar documentación</a>
+          <a class="button button-secondary" href={withBase("/#solucion")}>Ver solución</a>
+        </div>
+      </div>
+      <div class="panel signal-panel" aria-label="Vista conceptual del sistema">
+        <div class="signal-screen">
+          <div class="signal-header"><span>FIEE · celda diagnóstica</span><span>no actuación</span></div>
+          <div class="signal-body">
+            <div class="status-row"><div><strong>Zona laboratorio</strong><small>Evento compatible con caída de tensión</small></div><span class="badge warn">P2</span></div>
+            <div class="status-row"><div><strong>Gateway edge</strong><small>Buffer local y health activo</small></div><span class="badge ok">OK</span></div>
+            <div class="status-row"><div><strong>Datos dudosos</strong><small>Cuarentena temporal por reloj</small></div><span class="badge gray">GRAY</span></div>
+            <div class="status-row"><div><strong>Reporte técnico</strong><small>Evidencia y verificación recomendada</small></div><span class="badge info">PDF/CSV</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="solucion">
+    <div class="container">
+      <span class="eyebrow">Qué resuelve</span>
+      <h2>Una capa de observabilidad para infraestructura eléctrica crítica.</h2>
+      <p class="lead">La propuesta aborda una operación típicamente reactiva ante cortes, retornos anómalos, iluminación deficiente o pérdida de evidencia. En lugar de actuar sobre la red, consolida datos confiables para acelerar el diagnóstico humano.</p>
+      <div class="grid grid-3" style="margin-top:2rem">
+        <article class="card"><div class="icon">01</div><h3>Detecta</h3><p>Procesa telemetría contractual, health de gateways, estados de sensores y reportes manuales para identificar anomalías eléctricas y operativas.</p></article>
+        <article class="card"><div class="icon">02</div><h3>Registra</h3><p>Conserva decisiones de ingesta, evidencia, incidentes, hipótesis, estados de zona, reportes y auditoría operativa.</p></article>
+        <article class="card"><div class="icon">03</div><h3>Prioriza</h3><p>Ordena la atención con explicación: severidad, criticidad del ambiente, alcance, recurrencia, confianza y degradación edge.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="arquitectura">
+    <div class="container grid grid-2">
+      <div>
+        <span class="eyebrow">Arquitectura</span>
+        <h2>Contratos estrictos, herramientas abiertas y despliegue reproducible.</h2>
+        <p class="lead">El sistema separa hardware, edge, broker, core, diagnóstico, API, reportes y observabilidad. La capa física se adecúa al contrato; el software no se adapta a hardware improvisado.</p>
+      </div>
+      <div class="timeline">
+        <div class="step" data-step="1"><h3>Edge</h3><p>Gateway con buffer SQLite, health y store-and-forward.</p></div>
+        <div class="step" data-step="2"><h3>Broker</h3><p>MQTT con autenticación y ACL como frontera de telemetría.</p></div>
+        <div class="step" data-step="3"><h3>Core</h3><p>PostgreSQL/PostGIS para persistencia, localización y auditoría.</p></div>
+        <div class="step" data-step="4"><h3>Diagnóstico</h3><p>Incidentes, hipótesis no causales, prioridades y reportes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Características</span>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        <article class="card"><h3>FOSS y bajo costo</h3><p>Basado en Go, MQTT, PostgreSQL/PostGIS, SQLite, Prometheus, Grafana y Podman.</p></article>
+        <article class="card"><h3>Sin control eléctrico</h3><p>No conmuta cargas, no acciona respaldo, no controla tableros y no emite comandos físicos.</p></article>
+        <article class="card"><h3>Preparado para FIEE</h3><p>Diseñado para una celda diagnóstica controlada antes de cualquier expansión institucional.</p></article>
+        <article class="card"><h3>Simulación previa</h3><p>Incluye motor de entradas sintéticas y bancada fake-input para reducir sorpresas antes del campo.</p></article>
+        <article class="card"><h3>Accesible y auditable</h3><p>Dashboard técnico, reportes, exportaciones, métricas, bitácora y documentación versionable.</p></article>
+        <article class="card"><h3>Normativa consciente</h3><p>Integra criterios de seguridad eléctrica, SST, datos personales y gobernanza digital.</p></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
